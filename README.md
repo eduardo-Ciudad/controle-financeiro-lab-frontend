@@ -1,173 +1,100 @@
-# Financial Control Lab — Frontend
+<div align="center">
 
-Interface web do sistema de controle financeiro multi-tenant. Consome a API REST do backend para gerenciar clientes, fornecedores, produtos, estoque, lançamentos e contas pessoais. Inclui fluxos completos de autenticação (login, registro, verificação de email, alteração e recuperação de senha), páginas legais em conformidade com a LGPD e cookie consent banner.
+<a href="https://controle-financeiro-lab.vercel.app"><img src="docs/hero.jpg" alt="Landing page do Controle Financeiro" width="100%"></a>
 
-## Stack
+# Controle Financeiro · Frontend
 
-- **HTML5**, **CSS3** e **JavaScript** vanilla (sem frameworks)
-- **CSS Variables** — design system centralizado (cores, tipografia, espaçamento, radius)
-- Deploy via **Vercel** com deploy automático
+**Interface do sistema multi tenant de gestão financeira para pequenos negócios**
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+
+![Status](https://img.shields.io/badge/status-em_produção_para_cliente-16A34A?style=flat-square)
+
+[Demo](https://controle-financeiro-lab.vercel.app) · [API](https://github.com/eduardo-Ciudad/controle-financeiro-lab) · [CiudadLab](https://ciudadlab.com.br)
+
+</div>
+
+<br>
+
+<table align="center">
+  <tr>
+    <td align="center"><strong>0</strong><br><sub>dependências e build</sub></td>
+    <td align="center"><strong>17</strong><br><sub>páginas</sub></td>
+    <td align="center"><strong>Dark</strong><br><sub>design system em CSS Variables</sub></td>
+    <td align="center"><strong>LGPD</strong><br><sub>páginas legais e consentimento</sub></td>
+  </tr>
+</table>
+
+## Sobre
+
+Interface web do [Controle Financeiro](https://github.com/eduardo-Ciudad/controle-financeiro-lab), meu primeiro freelance pago. Consome a API REST para gerenciar clientes, fornecedores, produtos, estoque, vendas e contas, com os fluxos completos de autenticação, páginas legais e banner de cookies.
 
 ## Funcionalidades
 
-### Autenticação
-- Login e cadastro com verificação de email obrigatória
-- Autenticação JWT armazenada no `localStorage`
-- Redirecionamento automático para login quando o token expira (401)
+| Área | O que tem |
+|---|---|
+| **Landing page** | Apresentação do produto, funcionalidades e diferenciais |
+| **Autenticação** | Login e cadastro com verificação de e-mail obrigatória, JWT e redirecionamento para o login quando o token expira |
+| **Senha** | Alteração na área logada, aplicada só depois da confirmação por e-mail, e recuperação para quem está deslogado |
+| **Dashboard** | Cards de receitas, despesas e saldo, resumo diário e navegação mensal |
+| **Clientes** | Listagem, cadastro, edição e exclusão, com lançamentos no modelo conta corrente e extrato por mês |
+| **Fornecedores** | Cadastro e lançamentos de compra com preço unitário por operação |
+| **Produtos e estoque** | Catálogo e movimentações de entrada e saída |
+| **Vendas** | Registro de vendas com baixa automática no estoque |
+| **Contas pessoais** | Cadastro com parcelamento automático e navegação mensal |
+| **Legal** | Termos de uso, política de privacidade e de cookies conforme a Lei 13.709/2018, com banner de consentimento |
 
-### Alteração de senha (usuário logado)
-- Formulário na área interna com senha atual, nova senha e confirmação
-- Envio de email de confirmação — a senha só é aplicada após clicar no link
-- Página de confirmação (`confirmar-alteracao-senha.html`) com estados de loading, sucesso e erro
+## Decisões técnicas
 
-### Recuperação de senha (usuário deslogado)
-- Link "Esqueci minha senha" na tela de login
-- Formulário para informar email e receber link de recuperação
-- Página de reset (`resetar-senha.html`) com formulário para definir nova senha
-- Validação client-side: senhas coincidem, mínimo 6 caracteres
+**Sem framework e sem build.** HTML, CSS e JavaScript puro, publicados direto na Vercel. Cada página tem seu script, e o que é compartilhado fica em `api.js` (fetch com autenticação e tratamento de erros), `auth.js` (proteção de rotas, logout e menu mobile) e `components.js` (toasts e componentes reutilizáveis).
 
-### Páginas legais (LGPD)
-- Termos de Uso, Política de Privacidade e Política de Cookies
-- Conteúdo em conformidade com a Lei 13.709/2018
-- Links acessíveis no footer de todas as páginas de autenticação
+**Design system em CSS Variables.** Cores, tipografia, espaçamento e raio centralizados em `variables.css`, num tema escuro com fundos em camadas (`#0f1117`, `#1a1d27`, `#242836`) e verde esmeralda (`#10b981`) como cor de destaque. A fonte é a Inter.
 
-### Cookie Consent Banner
-- Auto-injetado via JavaScript puro em todas as páginas
-- Opções: "Aceitar todos" ou "Apenas necessários"
-- Persistência em `localStorage` com timestamp e expiração de 365 dias
+**Consentimento sem biblioteca.** O banner de cookies é injetado em todas as páginas por JavaScript puro, com as opções "Aceitar todos" e "Apenas necessários", guardadas por 365 dias.
 
-### Dashboard
-- Visão consolidada com cards de resumo (receitas, despesas, saldos)
-- Resumo diário e navegação mensal
-
-### Clientes
-- Listagem, cadastro, edição e exclusão
-- Lançamentos no modelo conta-corrente com extrato agrupado por mês
-
-### Fornecedores
-- Listagem, cadastro, edição e exclusão
-- Lançamentos de compra com preço unitário por operação
-
-### Produtos e Estoque
-- Catálogo de produtos com CRUD completo
-- Movimentações de estoque (entrada/saída)
-
-### Contas Pessoais
-- CRUD completo com parcelamento automático
-- Navegação mensal com resumo
-
-### Vendas
-- Registro de vendas com integração automática ao estoque
-
-## Estrutura do Projeto
+## Estrutura
 
 ```
-/
-├── index.html                          # Landing page
-├── login.html                          # Login
-├── registro.html                       # Cadastro
-├── verificar.html                      # Verificação de email (token via URL)
-├── esqueci-senha.html                  # Solicitar recuperação de senha
-├── resetar-senha.html                  # Definir nova senha (token via URL)
-├── confirmar-alteracao-senha.html      # Confirmar alteração de senha (token via URL)
-├── alterar-senha.html                  # Alterar senha (área logada, com sidebar)
-├── dashboard.html                      # Dashboard principal
-├── clientes.html                       # Gestão de clientes
-├── fornecedores.html                   # Gestão de fornecedores
-├── produtos.html                       # Catálogo de produtos
-├── vendas.html                         # Registro de vendas
-├── pessoal.html                        # Contas pessoais
-├── termos-de-uso.html                  # Termos de Uso
-├── politica-de-privacidade.html        # Política de Privacidade (LGPD)
-├── politica-de-cookies.html            # Política de Cookies
-├── assets/
-│   └── logo.svg                        # Logo do sistema
-├── img/
-│   └── favicon.png                     # Favicon
+├── index.html, login.html, registro.html, verificar.html
+├── esqueci-senha.html, resetar-senha.html
+├── alterar-senha.html, confirmar-alteracao-senha.html
+├── dashboard.html, clientes.html, fornecedores.html
+├── produtos.html, vendas.html, pessoal.html
+├── termos-de-uso.html, politica-de-privacidade.html, politica-de-cookies.html
 ├── css/
-│   ├── variables.css                   # Design tokens (cores, fontes, espaçamento)
-│   ├── global.css                      # Reset e estilos base
-│   ├── components.css                  # Buttons, inputs, cards, toasts, spinners
-│   ├── layout.css                      # Sidebar, topbar, app-layout
-│   ├── pages.css                       # Estilos de páginas de autenticação
-│   └── legal.css                       # Estilos das páginas legais
-├── js/
-│   ├── api.js                          # Wrapper fetch com auth e tratamento de erros
-│   ├── auth.js                         # Route guard, logout, mobile sidebar
-│   ├── components.js                   # Toasts e componentes reutilizáveis
-│   ├── cookie-consent.js               # Banner de consentimento de cookies
-│   ├── router.js                       # Highlight do nav-item ativo na sidebar
-│   ├── utils.js                        # Funções utilitárias
-│   ├── dashboard.js                    # Lógica do dashboard
-│   ├── clientes.js                     # CRUD de clientes
-│   ├── fornecedores.js                 # CRUD de fornecedores
-│   ├── produtos.js                     # CRUD de produtos
-│   ├── pessoal.js                      # Contas pessoais
-│   └── vendas.js                       # Vendas
+│   ├── variables.css    Design tokens
+│   ├── global.css       Reset e estilos base
+│   ├── components.css   Botões, inputs, cards, toasts e spinners
+│   ├── layout.css       Sidebar, topbar e layout da área logada
+│   ├── pages.css        Páginas de autenticação
+│   └── legal.css        Páginas legais
+└── js/
+    ├── api.js, auth.js, components.js, router.js, utils.js
+    ├── cookie-consent.js
+    └── dashboard.js, clientes.js, fornecedores.js, produtos.js, pessoal.js, vendas.js
 ```
 
-## Design System
+## Como rodar
 
-O design é construído sobre CSS Variables centralizadas em `variables.css`:
+Não tem build nem dependências npm.
 
-- **Tema** — dark theme com backgrounds hierárquicos (`#0f1117`, `#1a1d27`, `#242836`)
-- **Accent** — verde-esmeralda (`#10b981`) para ações primárias e destaques
-- **Tipografia** — Inter (Google Fonts), com escala de `0.75rem` a `2rem`
-- **Componentes** — classes reutilizáveis (`btn`, `btn-primary`, `form-input`, `auth-card`, etc.)
-- **Responsividade** — sidebar colapsável com hamburger menu em mobile
-
-## Como Rodar Localmente
-
-Não há build step nem dependências npm — é HTML/CSS/JS puro.
-
-### Opção 1 — Live Server (VS Code)
-1. Abra o projeto no VS Code
-2. Instale a extensão **Live Server**
-3. Clique com o botão direito no `index.html` → **Open with Live Server**
-4. Acesse em `http://localhost:5500`
-
-### Opção 2 — Servidor HTTP simples
 ```bash
-# Com Python
-python -m http.server 5500
-
-# Com Node.js
 npx serve -l 5500
 ```
 
-### Configuração da API
-
-A URL base da API está em `js/api.js` na constante `API_BASE`. Atualmente aponta para o backend na VPS:
-
-```
-https://controlefinanceirolab.duckdns.org
-```
-
-Para desenvolvimento local, troque para:
-
-```
-http://localhost:8080
-```
-
-> O backend precisa estar rodando e com CORS configurado para a origin do frontend.
+Ou abra o `index.html` com o Live Server do VS Code. A URL da API fica na constante `API_BASE` em `js/api.js`, apontando para a VPS (`https://controlefinanceirolab.duckdns.org`). Para desenvolvimento local, troque para `http://localhost:8080` e libere a origem do frontend no CORS do backend.
 
 ## Deploy
 
-Hospedado no **Vercel** com deploy automático a partir do repositório GitHub.
+Hospedado na Vercel com deploy automático a partir deste repositório, sem comando de build e com a raiz do projeto como diretório de saída.
 
-- **URL de Produção:** [cadin-financeiro.vercel.app](https://cadin-financeiro.vercel.app)
-- **Backend:** [controlefinanceirolab.duckdns.org](https://controlefinanceirolab.duckdns.org)
+<br>
 
-### Configuração no Vercel
+<div align="center">
 
-- **Framework Preset:** Other
-- **Build Command:** nenhum
-- **Output Directory:** `.` (raiz do projeto)
+Feito por **Eduardo** na [CiudadLab](https://ciudadlab.com.br) · [LinkedIn](https://www.linkedin.com/in/eduardociudadf) · [GitHub](https://github.com/eduardo-Ciudad)
 
-## Autor
-
-**Eduardo Ciudad** — Desenvolvedor Backend Java
-
-- GitHub: [github.com/eduardo-Ciudad](https://github.com/eduardo-Ciudad)
-- LinkedIn: [linkedin.com/in/eduardociudadf](https://linkedin.com/in/eduardociudadf/)
-- Instagram: [@ciudad_dev](https://instagram.com/ciudad_dev)
+</div>
